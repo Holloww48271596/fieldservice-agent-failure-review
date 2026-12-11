@@ -75,3 +75,8 @@ The code stays simple on purpose — here's what to set up before going live: Th
 
 **Fieldservice Agent Failure Review: Observability**
 - **Fieldservice Agent Failure Review:** Capture on the server (`POST /v1/errors/capture`); scrub PII before sending. Flags (`/v1/flags`), metrics (`/v1/metrics`), and logs (`/v1/logs`) are separate modules that share the same key.
+
+## Common questions
+
+**Why is there no client library in the dependencies?**  
+One is not needed: `errors.capture` is a single HTTPS call inside `src/infrai.py`, and `python3` is the only tooling involved. For a field service agent errors example that is the entire dependency story.
